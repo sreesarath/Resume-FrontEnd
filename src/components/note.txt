@@ -1,0 +1,46 @@
+prop sharing
+.............
+passing data from a parent component to child component using props
+
+eg,
+function Parent() {
+  const name = "Sarath";
+
+  return <Child username={name} />;
+}
+child component
+
+function Child({ username }) {
+  return <h1>Hello, {username}</h1>;
+}
+
+
+React does not allow direct child → parent data flow,
+but you can do it using functions as props.
+function Parent() {
+  const getData = (value) => {
+    console.log(value);
+  };
+
+  return <Child sendData={getData} />;
+}
+// function in child
+
+function Child({ sendData }) {
+  return <button onClick={() => sendData("Hello Parent")}>Click</button>;
+}
+
+
+object destruturing:-
+Object destructuring is a feature that extract property from object into variable in a readable way
+
+eg,
+const user = {
+  name: "Sarath",
+  role: "MERN Developer",
+};
+
+const { name, role } = user;
+
+console.log(name); // Sarath
+console.log(role); // MERN Developer
